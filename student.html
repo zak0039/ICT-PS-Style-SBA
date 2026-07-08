@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>homework-student</title>
+    <link rel="stylesheet" href="student.css">
+</head>
+<body>
+
+    <input type="radio" name="p5-router" id="route-assignment" checked hidden>
+    <input type="radio" name="p5-router" id="route-report" hidden>
+    <input type="radio" name="p5-router" id="route-leaderboard" hidden>
+
+    <div class="p5-mega-shard-wrapper">
+        <div class="p5-shard-layer primary-red-slash"></div>
+        <div class="p5-shard-layer secondary-white-slash">
+            <div class="ransom-bg-strip-text">--ANALYSIS--</div>
+        </div>
+        <div class="p5-shard-layer accent-dark-wedge"></div>
+    </div>
+
+    <div class="p5-master-wrapper">
+        
+        <header class="p5-global-header">
+            <div class="p5-profile-cluster">
+                <div class="p5-header-card user-identity">
+                    <span class="card-meta-label">LOGIN USER</span>
+                    <h2 class="card-meta-value">JASMINE HO</h2>
+                </div>
+                <div class="p5-header-card class-identity">
+                    <span class="card-meta-label">CLASS</span>
+                    <h2 class="card-meta-value">3D</h2>
+                </div>
+            </div>
+            
+            <div class="p5-filtering-dashboard-row">
+                <div class="filter-headline">CHOOSE TARGET OBJECTIVE:</div>
+                <div class="p5-filter-btn-row">
+                    <button class="p5-filter-btn active-filter" data-filter="all">ALL_MISSIONS</button>
+                    <button class="p5-filter-btn" data-filter="chem">CHEMISTRY</button>
+                    <button class="p5-filter-btn" data-filter="math">MATHEMATICS</button>
+                    <button class="p5-filter-btn" data-filter="geog">GEOGRAPHY</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="p5-notebook-layout-matrix">
+            
+            <aside class="p5-navigation-sidebar">
+                <nav class="p5-vertical-menu-stack">
+                    <label for="route-assignment" class="p5-menu-item nav-assignment">
+                        <span class="decor-star">★</span> ASSIGNMENT
+                    </label>
+                    <label for="route-report" class="p5-menu-item nav-report">
+                        <span class="decor-star">★</span> REPORT
+                    </label>
+                    <label for="route-leaderboard" class="p5-menu-item nav-leaderboard">
+                        <span class="decor-star">★</span> LEADERBOARD
+                    </label>
+                </nav>
+            </aside>
+
+            <main class="p5-content-display-hub">
+
+                <div id="view-assignment" class="p5-sketch-row">
+                    <div class="p5-dashboard-grid">
+                        
+                        <div class="p5-status-column">
+                            <div class="p5-column-header complete-banner">MISSION_COMPLETE</div>
+                            <div class="scroll-stack">
+                                <div class="stack-card completed-task" data-subject="chem">
+                                    <div class="task-meta"><span class="subject-tag chem-tag">CHEM</span> Acids & Bases Worksheet</div>
+                                    <div class="status-badge graded-badge">GRADED 85%</div>
+                                </div>
+                                <div class="stack-card completed-task" data-subject="math">
+                                    <div class="task-meta"><span class="subject-tag math-tag">MATH</span> Geometric Derivations Pt.2</div>
+                                    <div class="status-badge review-badge">AWAITING REVIEW</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p5-status-column">
+                            <div class="p5-column-header active-banner">ACTIVE_TARGETS</div>
+                            <div class="scroll-stack">
+                                <div class="stack-card active-task overdue-highlight" data-subject="geog">
+                                    <div class="task-meta"><span class="subject-tag geog-tag">GEOG</span> Adaptation & Behaviors</div>
+                                    <div class="status-badge alert-badge">OVERDUE // 06 JULY</div>
+                                </div>
+                                <div class="stack-card active-task" data-subject="math">
+                                    <div class="task-meta"><span class="subject-tag math-tag">MATH</span> HKDSE Past Papers</div>
+                                    <div class="status-badge pending-badge">DUE: 10 JULY</div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div id="view-report" class="p5-sketch-row">
+                    <div class="p5-row-banner white-banner">REPORT</div>
+                    <div class="p5-phone-housing-frame">
+                        <div class="p5-phone-screen-interface">
+                            
+                            <div class="phone-data-card total-metric-box high-contrast-card">
+                                <div class="metric-label-tag">TOTAL MARKS EXP</div>
+                                <div class="massive-score-value structured-dark-text">812<span class="denominator-value-dark">/1000</span></div>
+                                <div class="rank-status-tag"><span class="tag-label">RANK:</span> PHANTOM</div>
+                            </div>
+
+                            <div class="phone-data-card normal-data-box best-box">
+                                <div class="metric-label-tag crimson-bg">BEST [SUB.]</div>
+                                <div class="subject-display-strip chem-strip"><span class="ransom-font">CHEMISTRY</span></div>
+                            </div>
+
+                            <div class="phone-data-card normal-data-box improve-box">
+                                <div class="metric-label-tag yellow-bg">NEED IMPROVE.</div>
+                                <div class="subject-display-strip math-strip"><span class="ransom-font red-txt">MATHEMATICS</span></div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div id="view-leaderboard" class="p5-sketch-row">
+                    <div class="p5-row-banner red-banner">OPERATIVE_STANDINGS</div>
+                    <div class="p5-leaderboard-podium-floor">
+                        <div class="podium-pillar rank-two-pillar">
+                            <div class="pillar-meta-card">
+                                <span class="podium-rank-num">2</span>
+                                <h4>Sofia </h4>
+                                <span class="pillar-points">890 PTS</span>
+                            </div>
+                            <div class="pillar-solid-block"></div>
+                        </div>
+                        <div class="podium-pillar rank-one-pillar">
+                            <div class="pillar-meta-card highlighted-user-meta">
+                                <span class="podium-rank-num crimson-num">1</span>
+                                <h4>Alex </h4>
+                                <span class="pillar-points">900PTS</span>
+                            </div>
+                            <div class="pillar-solid-block crimson-block"></div>
+                        </div>
+                        <div class="podium-pillar rank-three-pillar">
+                            <div class="pillar-meta-card">
+                                <span class="podium-rank-num">3</span>
+                                <h4>Ryan </h4>
+                                <span class="pillar-points">860 PTS</span>
+                            </div>
+                            <div class="pillar-solid-block"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.p5-filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.p5-filter-btn').forEach(b => b.classList.remove('active-filter'));
+                btn.classList.add('active-filter');
+
+                const filterType = btn.getAttribute('data-filter');
+                document.querySelectorAll('.stack-card').forEach(card => {
+                    const subject = card.getAttribute('data-subject');
+                    if (filterType === 'all' || subject === filterType) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

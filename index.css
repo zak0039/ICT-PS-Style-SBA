@@ -1,0 +1,256 @@
+@import url('https://fonts.googleapis.com/css2?family=Impact&family=Space+Grotesk:wght@700;900&display=swap');
+
+:root {
+    --p5-crimson-red: #ff3344;
+    --p5-dark-void: #0b0b0d;
+    --p5-pure-white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--p5-dark-void);
+    background-image: 
+        linear-gradient(45deg, #050506 25%, transparent 25%), 
+        linear-gradient(-45deg, #050506 25%, transparent 25%), 
+        linear-gradient(45deg, transparent 75%, #050506 75%), 
+        linear-gradient(-45deg, transparent 75%, #050506 75%);
+    background-size: 30px 30px;
+    background-position: 0 0, 0 15px, 15px -15px, -15px 0px;
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--p5-pure-white);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* ==========================================================================
+   DYNAMIC BACKGROUND CO-ORDINATES & CORNER CUTS
+   ========================================================================== */
+
+.p5-login-bg-decor {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Sharp, cutting diagonal corners based on your draft notes */
+.diagonal-corner-cut {
+    position: absolute;
+    background: var(--p5-crimson-red);
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+}
+.top-right-slice {
+    top: -15%; right: -15%;
+    width: 40vw; height: 45vh;
+    transform: rotate(25deg) skewX(-15deg);
+    border-bottom: 8px solid var(--p5-pure-white);
+}
+.bottom-left-slice {
+    bottom: -20%; left: -10%;
+    width: 35vw; height: 45vh;
+    transform: rotate(18deg) skewX(10deg);
+    border-top: 8px solid var(--p5-pure-white);
+}
+
+.background-ticker-ribbon {
+    position: absolute;
+    bottom: 8%; right: -5%;
+    background: #000;
+    color: rgba(255, 255, 255, 0.15);
+    font-family: 'Impact', sans-serif;
+    font-size: 4rem;
+    padding: 5px 60px;
+    transform: rotate(-8deg);
+    border: 3px dashed rgba(255, 255, 255, 0.05);
+}
+
+/* ==========================================================================
+   MAIN CENTRAL CORE STRUCTURES
+   ========================================================================== */
+
+.p5-login-wrapper {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 650px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* --------------------------------------------------------------------------
+   RANSOM-LETTER TYPEWRITER TEXTS (WELCOME BACK)
+   -------------------------------------------------------------------------- */
+.p5-welcome-badge {
+    margin-left: -20px;
+    transform: rotate(-3deg);
+}
+.welcome-text-ransom {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+.ransom-char {
+    font-family: 'Impact', sans-serif;
+    font-size: 3.2rem;
+    padding: 2px 14px;
+    display: inline-block;
+    border: 3px solid #000;
+    box-shadow: 4px 4px 0px rgba(0,0,0,0.5);
+}
+.ransom-space { width: 18px; }
+
+/* Custom box variations for chaotic styling profile */
+.black-box { background: #000; color: #fff; transform: rotate(-4deg) translateY(2px); }
+.red-box { background: var(--p5-crimson-red); color: #fff; transform: rotate(5deg) scale(1.1); border-color: #fff; }
+.white-box { background: #fff; color: #000; transform: rotate(-2deg) translateY(-4px); }
+.skew-box { background: #000; color: var(--p5-crimson-red); transform: skewX(-15deg) rotate(6deg); border-color: var(--p5-crimson-red); }
+
+/* --------------------------------------------------------------------------
+   THE UNBALANCED ASYMMETRICAL SIGN IN FRAME
+   -------------------------------------------------------------------------- */
+.p5-login-card {
+    background: var(--p5-pure-white);
+    border: 6px solid #000000;
+    padding: 45px 50px;
+    position: relative;
+    box-shadow: -15px 15px 0px var(--p5-crimson-red), -15px 15px 0px 6px #000;
+    transform: rotate(1.5deg) skewX(-2deg);
+}
+
+/* --------------------------------------------------------------------------
+   OVERLAPPING CHAOTIC MARGIN STARS
+   -------------------------------------------------------------------------- */
+.overlapping-star-cluster {
+    position: absolute;
+    right: -25px;
+    top: 15%;
+    width: 60px;
+    height: 250px;
+    pointer-events: none;
+}
+.decor-star-element {
+    position: absolute;
+    font-size: 4.5rem;
+    color: #000;
+    text-shadow: -2px 2px 0px var(--p5-crimson-red);
+    line-height: 1;
+}
+.star-one { top: 0; left: -5px; transform: rotate(12deg) scale(1.2); color: var(--p5-crimson-red); text-shadow: 3px 3px 0 #000; }
+.star-two { top: 50px; left: 10px; transform: rotate(-25deg) scale(0.95); }
+.star-three { top: 110px; left: -15px; transform: rotate(15deg) scale(1.4); }
+.star-four { top: 180px; left: 5px; transform: rotate(-5deg) scale(0.8); color: var(--p5-crimson-red); text-shadow: 2px 2px 0 #000; }
+
+/* --------------------------------------------------------------------------
+   FORM INTERNALS & SKETCH INPUTS
+   -------------------------------------------------------------------------- */
+.p5-login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    transform: rotate(-1.5deg) skewX(2deg); /* Straightens text inside card */
+}
+
+.p5-input-container {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.p5-form-label {
+    font-family: 'Impact', sans-serif;
+    font-size: 1rem;
+    color: #000;
+    letter-spacing: 0.5px;
+    padding-left: 5px;
+}
+
+.p5-input-skew-box {
+    background: #000000;
+    padding: 4px;
+    transform: skewX(-10deg);
+    border: 3px solid #000;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.password-skew {
+    transform: skewX(-6deg) rotate(-0.5deg);
+}
+
+.p5-credential-field {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 12px 14px;
+    color: var(--p5-pure-white);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+}
+/* Stylize placeholder styling colors */
+.p5-credential-field::placeholder {
+    color: #555565;
+    font-style: italic;
+}
+
+/* Input Focus States */
+.p5-input-skew-box:focus-within {
+    border-color: var(--p5-crimson-red);
+    box-shadow: -4px 4px 0px #000;
+}
+.p5-input-skew-box:focus-within .p5-credential-field {
+    color: var(--p5-pure-white);
+}
+
+/* --------------------------------------------------------------------------
+   STYLIZED SLANTED LOGIN BUTTON BLOCK
+   -------------------------------------------------------------------------- */
+.p5-action-box-row {
+    margin-top: 10px;
+    align-self: flex-start;
+}
+
+.p5-submit-login-btn {
+    background: #000000;
+    color: var(--p5-pure-white);
+    border: 4px solid #000000;
+    padding: 12px 45px;
+    font-family: 'Impact', sans-serif;
+    font-size: 1.6rem;
+    font-style: italic;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transform: skewX(-15deg);
+    box-shadow: -6px 6px 0px var(--p5-crimson-red);
+    position: relative;
+    transition: all 0.15s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.btn-inner-text {
+    display: inline-block;
+    transform: skewX(15deg); /* Unskews text content for crisp display */
+}
+
+/* Interactive Hover States */
+.p5-submit-login-btn:hover {
+    background: var(--p5-crimson-red);
+    color: var(--p5-pure-white);
+    box-shadow: -6px 6px 0px #000000;
+    transform: skewX(-15deg) translate(3px, -3px);
+}
+
+.p5-submit-login-btn:active {
+    transform: skewX(-15deg) translate(-3px, 3px);
+    box-shadow: 0px 0px 0px transparent;
+}
