@@ -1,169 +1,239 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>homework-teacher</title>
-    <link rel="stylesheet" href="dash.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>homework-teacher</title>
+  <link rel="stylesheet" href="dash.css">
 </head>
 <body>
 
-    <input type="radio" id="route-assignment" name="view-router" checked style="display:none;">
-    <input type="radio" id="route-upload" name="view-router" style="display:none;">
-    <input type="radio" id="route-overview" name="view-router" style="display:none;">
-    <input type="radio" id="route-draft" name="view-router" style="display:none;">
+  <!-- Pure CSS Route State Controllers -->
+  <input type="radio" id="route-assignment" name="view-router" checked style="display:none;">
+  <input type="radio" id="route-upload" name="view-router" style="display:none;">
+  <input type="radio" id="route-overview" name="view-router" style="display:none;">
+  <input type="radio" id="route-draft" name="view-router" style="display:none;">
 
-    <div class="wallet-badge">
-        <span class="wallet-val">teacher</span>
-        <span class="wallet-sub">user: john_doe</span>
-    </div>
+  <!-- Top Right Wallet Box -->
+  <div class="wallet-badge">
+    <span class="wallet-val">teacher</span>
+    <span class="wallet-sub">user: john_doe</span>
+  </div>
 
-    <div class="aesthetic-white-shard">
-        <div class="black-stripe-text">homework</div>
-    </div>
+  <!-- Background Cold-White Shard Decorative Layer -->
+  <div class="aesthetic-white-shard">
+    <div class="black-stripe-text">homework</div>
+  </div>
 
-    <div class="main-container">
+  <!-- Main Structural Container Grid -->
+  <div class="main-container">
+    
+    <!-- Sidebar CSS Navigation Navigation Menu -->
+    <aside class="sidebar">
+      <nav class="menu-list">
+        <label for="route-assignment" class="menu-item nav-assignment">ASSIGNMENT</label>
+        <label for="route-upload" class="menu-item nav-upload">UPLOAD</label>
+        <label for="route-overview" class="menu-item nav-overview">OVERVIEW</label>
+        <label for="route-draft" class="menu-item nav-draft">DRAFT</label>
+      </nav>
+    </aside>
+
+    <!-- Right Main Interface Box Housing -->
+    <main class="content-panel">
+      <div class="panel-badge">OPERATION_ACTIVE // CLASS 3D</div>
+
+      <!-- SECTION 1: ASSIGNMENT VIEW -->
+      <section id="assignment" class="view-section">
+        <h2 class="panel-title">
+          ASSIGNMENT
+          <div class="select-wrapper title-dropdown">
+            <select id="subjectFilter">
+              <option value="ALL">[ALL SUBJECTS]</option>
+              <option value="CHEM">[CHEMISTRY]</option>
+              <option value="MATH">[MATHEMATICS]</option>
+            </select>
+          </div>
+        </h2>
+
+        <div class="assignment-layout">
+          <div class="scroll-stack" id="assignmentStack">
+            <div class="stack-card active-card">01. Acids & Bases Exploration</div>
+            <div class="stack-card">02. Vector Geometry Proofs</div>
+            <div class="stack-card">03. Thermodynamics Review</div>
+            <div class="stack-card">04. HKDSE Practice Paper</div>
+          </div>
+
+          <div class="details-split">
+            <div class="split-box top-box">
+              <div class="split-box-header">
+                <span class="box-label">TARGET DETAILS</span>
+                <span class="hand-in-counter" id="handInRate">3 of 20 handed in</span>
+              </div>
+              <p id="targetDetailsText">Synthesize collected data and submit structural analysis logs for verification.</p>
+            </div>
+            <div class="split-box bottom-box">
+              <span class="box-label">ASSIGNED OPERATIVES</span>
+              <div class="user-row">3D</div>
+              <div class="user-row">3C</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: UPLOAD VIEW -->
+      <section id="upload" class="view-section">
+        <h2 class="panel-title">UPLOAD <span class="cyan-text">// TRANSMISSION</span></h2>
+        <form class="book-container" onsubmit="event.preventDefault();">
+          
+          <div class="book-page page-left">
+            <span class="page-number">PAGE_01</span>
+            <div class="input-group">
+              <label>HW TASK TITLE</label>
+              <input type="text" class="p3-input" value="Acids & Bases Worksheet" required>
+            </div>
+            <div class="input-group">
+              <label>DESCRIPTION</label>
+              <textarea class="p3-textarea" rows="4" required>Analysis of pH value changes under standard environments.</textarea>
+            </div>
+            <div class="input-group">
+              <label>ATTACH TRANSMISSION FILES</label>
+              <div class="file-drop-zone">
+                <input type="file" class="file-input" accept=".pdf,.docx,.xlsx" required>
+              </div>
+            </div>
+          </div>
+
+          <div class="book-spine"></div>
+
+          <div class="book-page page-right">
+            <span class="page-number">PAGE_02</span>
+            <span class="box-label">ASSIGN TO FORM CLASS</span>
+            <div class="checkbox-list">
+              <label class="check-item"><input type="checkbox" checked> ELECTIVE 01</label>
+              <label class="check-item"><input type="checkbox"> ELECTIVE 02</label>
+              <label class="check-item"><input type="checkbox"> ELECTIVE 03</label>
+            </div>
+
+            <div class="meta-row">
+              <span class="meta-label">HOMEWORKPOINT</span>
+              <input type="text" class="p3-inline-input numeric-input" value="120 EXP">
+            </div>
+
+            <div class="meta-row datetime-row">
+              <label class="meta-label" for="due-date">DUE DATE TIME</label>
+              <input type="datetime-local" id="due-date" class="p3-datetime-input" required>
+            </div>
+
+            <div class="form-action-row">
+              <button type="button" class="form-btn draft-btn">DRAFT</button>
+              <button type="submit" class="form-btn submit-btn">UPLOAD</button>
+            </div>
+          </div>
+
+        </form>
+      </section>
+
+      <!-- SECTION 3: OVERVIEW VIEW (DYNAMIC LEADERBOARD) -->
+      <section id="overview" class="view-section">
+        <h2 class="panel-title">OVERVIEW <span class="cyan-text">[CLASS 3D]</span></h2>
         
-        <aside class="sidebar">
-            <nav class="menu-list">
-                <label for="route-assignment" class="menu-item nav-assignment">ASSIGNMENT</label>
-                <label for="route-upload" class="menu-item nav-upload">UPLOAD</label>
-                <label for="route-overview" class="menu-item nav-overview">OVERVIEW</label>
-                <label for="route-draft" class="menu-item nav-draft">DRAFT</label>
-            </nav>
-        </aside>
+        <!-- Interactive Horizontal Chart Layout Support for 20+ Students -->
+        <div class="chart-scroll-container">
+          <div class="chart-container">
+            
+            <!-- 1st Place: Gold -->
+            <div class="bar-wrapper rank-1st">
+              <div class="rank-badge">1ST</div>
+              <div class="bar-value gold-text">980</div>
+              <div class="bar-column gold-bar" style="height: 98%;">
+                <div class="bar-inner-glow"></div>
+              </div>
+              <div class="bar-label gold-text">S. Niijima</div>
+            </div>
 
-        <main class="content-panel">
-            <div class="panel-badge">OPERATION_ACTIVE // CLASS 3D</div>
+            <!-- 2nd Place: Silver -->
+            <div class="bar-wrapper rank-2nd">
+              <div class="rank-badge">2ND</div>
+              <div class="bar-value silver-text">890</div>
+              <div class="bar-column silver-bar" style="height: 89%;"></div>
+              <div class="bar-label silver-text">A. Amamiya</div>
+            </div>
 
-            <section id="assignment" class="view-section">
-                <h2 class="panel-title">
-                    ASSIGNMENT 
-                    <div class="select-wrapper title-dropdown">
-                        <select id="subjectFilter">
-                            <option value="ALL">[ALL SUBJECTS]</option>
-                            <option value="CHEM">[CHEMISTRY]</option>
-                            <option value="MATH">[MATHEMATICS]</option>
-                        </select>
-                    </div>
-                </h2>
-                
-                <div class="assignment-layout">
-                    <div class="scroll-stack" id="assignmentStack">
-                        <div class="stack-card active-card">01. Acids & Bases Exploration</div>
-                        <div class="stack-card">02. Vector Geometry Proofs</div>
-                        <div class="stack-card">03. Thermodynamics Review</div>
-                        <div class="stack-card">04. HKDSE Practice Paper</div>
-                    </div>
-                    
-                    <div class="details-split">
-                        <div class="split-box top-box">
-                            <div class="split-box-header">
-                                <span class="box-label">TARGET DETAILS</span>
-                                <span class="hand-in-counter" id="handInRate">3 of 20 handed in</span>
-                            </div>
-                            <p id="targetDetailsText">Synthesize collected data and submit structural analysis logs for verification.</p>
-                        </div>
-                        <div class="split-box bottom-box">
-                            <span class="box-label">ASSIGNED OPERATIVES</span>
-                            <div class="user-row">3D</div>
-                            <div class="user-row">3C</div>
-                        </div>
-                    </div>
-                </div>
-            </section>
+            <!-- 3rd Place: Bronze/Brown -->
+            <div class="bar-wrapper rank-3rd">
+              <div class="rank-badge">3RD</div>
+              <div class="bar-value bronze-text">800</div>
+              <div class="bar-column bronze-bar" style="height: 80%;"></div>
+              <div class="bar-label bronze-text">M. Yuki</div>
+            </div>
 
-            <section id="upload" class="view-section">
-                <h2 class="panel-title">UPLOAD <span class="cyan-text">// TRANSMISSION</span></h2>
-                <form class="book-container" onsubmit="event.preventDefault();">
-                    
-                    <div class="book-page page-left">
-                        <span class="page-number">PAGE_01</span>
-                        <div class="input-group">
-                            <label>HW TASK TITLE</label>
-                            <input type="text" class="p3-input" value="Acids & Bases Worksheet" required>
-                        </div>
-                        <div class="input-group">
-                            <label>DESCRIPTION</label>
-                            <textarea class="p3-textarea" rows="4" required>Analysis of pH value changes under standard environments.</textarea>
-                        </div>
-                        <div class="input-group">
-                            <label>ATTACH TRANSMISSION FILES</label>
-                            <div class="file-drop-zone">
-                                <input type="file" class="file-input" accept=".pdf,.docx,.xlsx" required>
-                            </div>
-                        </div>
-                    </div>
+            <!-- Standard Students (Ranks 4 - 20+) -->
+            <div class="bar-wrapper">
+              <div class="bar-value">710</div>
+              <div class="bar-column standard-bar" style="height: 71%;"></div>
+              <div class="bar-label">Y. Narukami</div>
+            </div>
 
-                    <div class="book-spine"></div>
-                    
-                    <div class="book-page page-right">
-                        <span class="page-number">PAGE_02</span>
-                        <span class="box-label">ASSIGN TO FORM CLASS</span>
-                        <div class="checkbox-list">
-                            <label class="check-item"><input type="checkbox" checked> ELECTIVE 01</label>
-                            <label class="check-item"><input type="checkbox"> ELECTIVE 02</label>
-                            <label class="check-item"><input type="checkbox"> ELECTIVE 03</label>
-                        </div>
-                        
-                        <div class="meta-row">
-                            <span class="meta-label">HOMEWORKPOINT</span>
-                            <input type="text" class="p3-inline-input numeric-input" value="120 EXP">
-                        </div>
-                        
-                        <div class="meta-row datetime-row">
-                            <label class="meta-label" for="due-date">DUE DATE TIME</label>
-                            <input type="datetime-local" id="due-date" class="p3-datetime-input" required>
-                        </div>
-                        
-                        <div class="form-action-row">
-                            <button type="button" class="form-btn draft-btn">DRAFT</button>
-                            <button type="submit" class="form-btn submit-btn">UPLOAD</button>
-                        </div>
-                    </div>
+            <div class="bar-wrapper">
+              <div class="bar-value">680</div>
+              <div class="bar-column standard-bar" style="height: 68%;"></div>
+              <div class="bar-label">J. Iori</div>
+            </div>
 
-                </form>
-            </section>
+            <div class="bar-wrapper">
+              <div class="bar-value">600</div>
+              <div class="bar-column standard-bar" style="height: 60%;"></div>
+              <div class="bar-label">Y. Takeba</div>
+            </div>
 
-            <section id="overview" class="view-section">
-                <h2 class="panel-title">OVERVIEW <span class="cyan-text">[CLASS 3D]</span></h2>
-                <div class="chart-container">
-                    <div class="bar-wrapper">
-                        <div class="bar-value">800</div>
-                        <div class="bar-column yellow-bar" style="height: 80%;"></div>
-                        <div class="bar-label">student</div>
-                    </div>
-                    <div class="bar-wrapper">
-                        <div class="bar-value">600</div>
-                        <div class="bar-column standard-bar" style="height: 45%;"></div>
-                        <div class="bar-label">student</div>
-                    </div>
-                    <div class="bar-wrapper">
-                        <div class="bar-value">790</div>
-                        <div class="bar-column silver-bar" style="height: 70%;"></div>
-                        <div class="bar-label">student</div>
-                    </div>
-                    <div class="bar-wrapper">
-                        <div class="bar-value red-text">150</div>
-                        <div class="bar-column red-bar critical-pulse" style="height: 15%;">
-                            <div class="warning-tag">CRITICAL</div>
-                        </div>
-                        <div class="bar-label red-text">TOO_LOW</div>
-                    </div>
-                </div>
-            </section>
+            <div class="bar-wrapper">
+              <div class="bar-value">550</div>
+              <div class="bar-column standard-bar" style="height: 55%;"></div>
+              <div class="bar-label">A. Sanada</div>
+            </div>
 
-            <section id="draft" class="view-section">
-                <h2 class="panel-title">DRAFT <span class="cyan-text">// LOCAL REPOSITORY</span></h2>
-                <div class="draft-grid">
-                    <div class="draft-card"><span class="card-idx">01</span><p>Thermodynamics File Draft</p></div>
-                    <div class="draft-card"><span class="card-idx">02</span><p>Vector Geometry Setup</p></div>
-                    <div class="draft-card"><span class="card-idx">03</span><p>Kinematics Lab Record</p></div>
-                    <div class="draft-card"><span class="card-idx">04</span><p>Acid-Base Analysis Script</p></div>
-                </div>
-            </section>
-        </main>
-    </div>
+            <div class="bar-wrapper">
+              <div class="bar-value">520</div>
+              <div class="bar-column standard-bar" style="height: 52%;"></div>
+              <div class="bar-label">M. Kirijo</div>
+            </div>
+
+            <!-- ... (Repeats easily up to 20+ columns safely with the scroll wrapper) ... -->
+
+            <!-- Low Mark Critical Alarm States -->
+            <div class="bar-wrapper critical-warning">
+              <div class="bar-value red-text">150</div>
+              <div class="bar-column red-bar critical-pulse" style="height: 15%;">
+                <div class="warning-tag">CRITICAL</div>
+              </div>
+              <div class="bar-label red-text">R. Sakamoto</div>
+            </div>
+
+            <div class="bar-wrapper critical-warning">
+              <div class="bar-value red-text">90</div>
+              <div class="bar-column red-bar critical-pulse" style="height: 9%;">
+                <div class="warning-tag">CRITICAL</div>
+              </div>
+              <div class="bar-label red-text">A. Kurusu</div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: DRAFT VIEW -->
+      <section id="draft" class="view-section">
+        <h2 class="panel-title">DRAFT <span class="cyan-text">// LOCAL REPOSITORY</span></h2>
+        <div class="draft-grid">
+          <div class="draft-card"><span class="card-idx">01</span><p>Thermodynamics File Draft</p></div>
+          <div class="draft-card"><span class="card-idx">02</span><p>Vector Geometry Setup</p></div>
+          <div class="draft-card"><span class="card-idx">03</span><p>Kinematics Lab Record</p></div>
+          <div class="draft-card"><span class="card-idx">04</span><p>Acid-Base Analysis Script</p></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
 
 </body>
 </html>
