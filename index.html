@@ -1,73 +1,147 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
+    <title>P5 Absolute Chaos Style</title>
     <link rel="stylesheet" href="index.css">
 </head>
 <body>
 
-    <div class="p5-login-bg-decor">
-        <div class="diagonal-corner-cut top-right-slice"></div>
-        <div class="diagonal-corner-cut bottom-left-slice"></div>
-        <div class="background-ticker-ribbon">PHANTOM_SYSTEM_SIGN_IN</div>
-    </div>
+    <div class="p5-checker-bg"></div>
 
-    <div class="p5-login-wrapper">
+    <!-- 背景動態雜訊字 -->
+    <div class="p5-bg-noise-txt">SYS_ERROR // REBEL_03</div>
+
+    <!-- 自由漂浮的尖銳碎片 -->
+    <div class="dynamic-shard shard-red"></div>
+    <div class="dynamic-shard shard-blue"></div>
+    <div class="dynamic-shard shard-white"></div>
+
+    <div class="screen-container">
         
-        <div class="p5-welcome-badge">
-            <h1 class="welcome-text-ransom">
-                <span class="ransom-char black-box">W</span>
-                <span class="ransom-char red-box">E</span>
-                <span class="ransom-char white-box">L</span>
-                <span class="ransom-char black-box">C</span>
-                <span class="ransom-char skew-box">O</span>
-                <span class="ransom-char red-box">M</span>
-                <span class="ransom-char white-box">E</span>
-                <span class="ransom-space"></span>
-                <span class="ransom-char black-box">B</span>
-                <span class="ransom-char skew-box">A</span>
-                <span class="ransom-char red-box">C</span>
-                <span class="ransom-char white-box">K</span>
-            </h1>
+        <input type="radio" name="menu-state" id="state-main" class="state-radio" checked>
+        <input type="radio" name="menu-state" id="state-student" class="state-radio">
+        <input type="radio" name="menu-state" id="state-teacher" class="state-radio">
+
+        <!-- ==========================================================================
+           1. STUDENT SLICE (暴走黑紅、撕裂字母)
+           ========================================================================== -->
+        <div class="persona-slice student-slice">
+            <div class="p5-red-stripe"></div>
+            
+            <label for="state-student" class="slice-label">
+                <span class="p5-mode-tag">★ MISSION_TARGET</span>
+                <!-- 把字母拆開，用 CSS 賦予每個字母瘋狂的隨機角度 -->
+                <h1 class="chaotic-text">
+                    <span style="--i:1">S</span>
+                    <span style="--i:2">T</span>
+                    <span style="--i:3">U</span>
+                    <span style="--i:4">D</span>
+                    <span style="--i:5">E</span>
+                    <span style="--i:6">N</span>
+                    <span style="--i:7">T</span>
+                </h1>
+                <span class="sub-jp-text">選考・生徒ログイン ACCESS</span>
+            </label>
+            
+            <div class="inner-form-panel">
+                <div class="p5-form-header student-header">
+                    <h2>STUDENT ACCESS</h2>
+                </div>
+                <div class="form-body">
+                   
+                    <div class="input-row idx-1">
+                        <div class="skew-bg"></div>
+                        <input type="text" placeholder="USER ID" required>
+                    </div>
+                    <div class="input-row idx-2">
+                        <div class="skew-bg"></div>
+                        <input type="password" placeholder="PASSWORD" required>
+                    </div>
+                    <div class="action-block">
+                        <button type="button" class="p5-btn student-btn" onclick="alert('進入學生 Dashboard！')">
+                            <span>TAKE THE OBJECTIVE</span> <span class="arrow">★</span>
+                        </button>
+                    </div>
+                    <label for="state-main" class="back-trigger">➔ CANCEL / 返回</label>
+                </div>
+            </div>
         </div>
 
-        <div class="p5-login-card">
+        <!-- ==========================================================================
+           2. TEACHER SLICE (冷酷藍白、秩序終端)
+           ========================================================================== -->
+        <div class="persona-slice teacher-slice">
+            <div class="p5-white-slope"></div>
             
-            <div class="overlapping-star-cluster">
-                <div class="decor-star-element star-one">★</div>
-                <div class="decor-star-element star-two">★</div>
-                <div class="decor-star-element star-three">★</div>
-                <div class="decor-star-element star-four">★</div>
-            </div>
-
-            <form class="p5-login-form" action="student.html" method="GET">
-                
-                <div class="p5-input-container">
-                    <label class="p5-form-label">USERNAME</label>
-                    <div class="p5-input-skew-box">
-                        <input type="text" class="p5-credential-field" placeholder="ENTER CODE NAME..." required autocomplete="off">
+            <label for="state-teacher" class="slice-label">
+                <span class="p5-mode-tag" style="color: #000;">// OPERATION_COMMAND</span>
+                <h1 class="chaotic-text blue-shadow">
+                    <span style="--i:2; color:#000;">T</span>
+                    <span style="--i:1; color:#000;">E</span>
+                    <span style="--i:3; color:#000;">A</span>
+                    <span style="--i:2; color:#000;">C</span>
+                    <span style="--i:4; color:#000;">H</span>
+                    <span style="--i:1; color:#000;">E</span>
+                    <span style="--i:3; color:#000;">R</span>
+                </h1>
+                <span class="sub-jp-text" style="color: rgba(65, 79, 95, 0.7);">教員用控制台 PANEL</span>
+            </label>
+            
+            <div class="inner-form-panel">
+                <div class="p5-form-header teacher-header">
+                    <span class="tag" style="color: #00bfff;">LOG // ROOT_KEY</span>
+                    <h2>TEACHER ACCESS</h2>
+                </div>
+                <div class="form-body">
+                    <div class="input-row idx-2">
+                        <div class="skew-bg" style="background: #001530; border: 3px solid #00bfff;"></div>
+                        <input type="text" id="faculty-id" placeholder="FACULTY ID" required style="color: #ffffff;">
+                    </div>
+                    <div class="input-row idx-1">
+                        <div class="skew-bg" style="background: #001530; border: 3px solid #00bfff;"></div>
+                        <input type="password" placeholder="ACCESS KEY" required style="color: #ffffff;">
                     </div>
                 </div>
-
-                <div class="p5-input-container">
-                    <label class="p5-form-label">PASSWORD</label>
-                    <div class="p5-input-skew-box password-skew">
-                        <input type="password" class="p5-credential-field" placeholder="ENTER PASSWORD KEY..." required>
-                    </div>
-                </div>
-
-                <div class="p5-action-box-row">
-                    <button type="submit" class="p5-submit-login-btn">
-                        <span class="btn-inner-text">LOG IN</span>
+                <div class="action-block">
+                    <!-- Changed from standard alert inline to our custom script function -->
+                    <button type="button" class="p5-btn teacher-btn" onclick="validateTeacherLogin()">
+                        <span>LOGIN</span> <span class="arrow">➔</span>
                     </button>
                 </div>
-
-            </form>
+                <label for="state-main" class="back-trigger" style="color: #82c7e7;">➔ CANCEL / 返回</label>
+            </div>
         </div>
 
     </div>
+
+    <!-- Correctly structured scripts at the bottom of body -->
+    <script>
+    function validateTeacherLogin() {
+        const facultyIdInput = document.getElementById('faculty-id');
+        const facultyId = facultyIdInput.value.trim();
+
+        // 1. Check if the field is empty first
+        if (facultyId === "") {
+            alert("Please enter your Faculty ID.");
+            return;
+        }
+
+        // 2. Check if it starts with 's' or 'S'
+        if (facultyId.toLowerCase().startsWith('s')) {
+            alert("Error: Student IDs cannot be used to log into the Faculty Terminal.");
+            
+            // Aesthetic touch: Red indicator outline
+            facultyIdInput.style.borderColor = '#ff2a5f'; 
+            return; // Exit function early and block the login!
+        }
+
+        // 3. Reset style and authorize on success
+        facultyIdInput.style.borderColor = '#00bfff'; 
+        alert('進入教師 Control Panel！');
+    }
+    </script>
 
 </body>
 </html>
